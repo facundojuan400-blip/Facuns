@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mi Página Web</title>
+  <link rel="stylesheet" href="styles.css">
+        <!-- Favicon -->
+  <link rel="icon" type="imge/png" href="imge/favicon_io/favicon-32x32.png">
+</head>
+<body>
+  <!-- HEADER -->
+  <header class="header">
+    <div class="container header-content">
+      <a href="#" class="logo">
+        <img src="imge/fb1e0576-85c0-495a-aac0-e5522c4d413a.png" alt="Logo de mi marca">
+      </a>
+      <nav class="menu">
+        <a href="#inicio">Inicio</a>
+        <a href="#colecciones">Colecciones</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#cta">WhatsApp</a>
+        <a href="#cta">Quiero mi página Web</a>
+
+      </nav>
+    </div>
+
+
+       <!-- SEO Básico -->
+  <meta name="description" content="Ofrezco servicios de programación web, edición de video, asistencia virtual y más. Conóceme y solicita tu cotización.">
+  <meta name="keywords" content="páginas web, servicios digitales, programación, edición de video, asistente virtual, emprendimiento">
+  <meta name="author" content="Tu Nombre">
+  </header>
+<!-- WHATSAPP (antes de colecciones) -->
+
+  <!-- HERO / INICIO -->
+  <section id="inicio" class="hero">
+    <div class="container">
+      <h1>Bienvenido a Mi Página Web</h1>
+      <p>Haz crecer tu negocio con una página web diseñada para tu tienda u otros proyectos personales.
+        Aquí te la creamos a tu gusto
+      </p>
+    </div>
+  </section>
+
+  <!-- COLECCIONES en adelante -->
+
+
+
+<!-- SECCIÓN PÁGINA WEB -->
+<section id="pagina-web" class="seccion">
+  <div class="contenido">
+    <h2>Página Web</h2>
+    <p>
+      Ofrecemos páginas web modernas, rápidas y adaptadas a tu negocio. Diseños responsivos, optimizados para SEO y con integración a redes sociales.
+    </p>
+    <ul>
+      <li>✓ Diseño responsivo</li>
+      <li>✓ Optimización SEO</li>
+      <li>✓ Creación de anuncios en tik tok</li>
+      <li>✓ Vincula tu pagina web en tus videos</li>
+      <li>✓ Gana más clientes </li>
+      <li>✓ Mantenimiento de la Web</li>
+      <li>✓ Integración con WhatsApp</li>
+      <li>✓ Hosting y dominio</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- SECCIÓN SERVICIOS -->
+<section id="servicios" class="seccion">
+  <div class="contenido">
+    <h2>Servicios</h2>
+    <p>
+      Además de crear páginas web, ofrezco otros servicios profesionales:
+    </p>
+    <ul>
+      <li>👨‍💻 Programador Principal (páginas para tiendas y proyectos)</li>
+      <li>🎬 Editor de Video</li>
+      <li>🖥️ Asistente Virtual</li>
+      <li>📚 Asistente Escolar</li>
+      <li>🏢 Asistente Empresarial</li>
+    </ul>
+  </div>
+</section>
+
+
+<!-- SECCIÓN CONÓCEME -->
+<section id="conoceme" class="seccion">
+  <div class="contenido">
+    <h2>Conóceme</h2>
+    <div class="perfil">
+      <img src="imge/yoooooo.jpg" alt="Mi foto" class="mi-foto">
+      <p>
+        Hola, soy <strong>Juan Facundo</strong>. Me dedico a ayudar a negocios y personas con soluciones digitales: páginas web, edición de video y asistencia personalizada.  
+        Mi misión es que logres crecer y enfocarte en lo importante, mientras yo me encargo de la parte técnica y creativa 🚀.
+      </p>
+    </div>
+  </div>
+</section>
+
+  <!-- CONTACTO -->
+<section id="contacto" class="contacto">
+  <div class="container">
+    <h2>Contacto</h2>
+    <form id="contactForm">
+      <input type="text" name="nombre" placeholder="Tu nombre" required>
+      <input type="email" name="email" placeholder="Tu correo" required>
+      <textarea name="mensaje" placeholder="Escribe tu mensaje" required></textarea>
+      <button type="submit" class="btn">Enviar</button>
+    </form>
+  </div>
+</section>
+
+    <!-- CTA -->
+<section id="cta" class="cta">
+  <div class="container">
+    <h2>¿Listo para llevar tu negocio al siguiente nivel?</h2>
+    <p>Diseñamos páginas web modernas, rápidas y adaptadas a tu negocio. 
+    Empieza hoy mismo y haz crecer tu presencia digital.</p>
+    <a href="https://wa.me/573178187640" class="btn-cta">¡Quiero mi página web!</a>
+  </div>
+</section>
+  </footer>
+
+<script>
+document.getElementById("contactForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+
+  const form = e.target;
+  const data = {
+    nombre: form.nombre.value,
+    email: form.email.value,
+    mensaje: form.mensaje.value
+  };
+
+  try {
+    const response = await fetch("https://formspree.io/f/mvgbnoky", {
+      method: "POST",
+      headers: {
+        "Accept": "application/json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(data)
+    });
+
+    if (response.ok) {
+      alert("✅ Mensaje enviado con éxito");
+      form.reset();
+    } else {
+      const errorData = await response.json();
+      alert("❌ Error: " + (errorData.error || "No se pudo enviar"));
+    }
+  } catch (err) {
+    alert("⚠️ Error de red: " + err.message);
+  }
+});
+</script>
+
+</body>
+</html>
+
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <p>&copy; 2025 Mi Página Web. Todos los derechos reservados.</p>
+    </div>
+
